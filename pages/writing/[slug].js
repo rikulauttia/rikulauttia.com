@@ -1,22 +1,14 @@
 import fs from 'fs';
 import path from 'path';
+import Header from '../../components/layout/Header';
 import Layout from '../../components/layout/Layout';
 import SEO, { getArticleSchema, getBreadcrumbs } from '../../components/SEO';
-import { getArticleBySlug, getArticles } from '../../src/lib/content';
+import { formatDate, getArticleBySlug, getArticles } from '../../src/lib/content';
 
 export default function ArticlePage({ article, html }) {
   if (!article) {
     return null;
   }
-
-  const publishDate =
-    article.publishedDate && article.publishedDate !== 'TODO'
-      ? new Date(article.publishedDate).toLocaleDateString('en-GB', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })
-      : null;
 
   return (
     <Layout>
@@ -35,42 +27,27 @@ export default function ArticlePage({ article, html }) {
         breadcrumbs={getBreadcrumbs(`/writing/${article.slug}`, article.title)}
       />
 
-      <article className="wrap pt-16 pb-16 md:pt-24">
-        <div className="max-w-prose">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-ink-faint">
-            <span>{article.category}</span>
-            {publishDate && (
-              <>
-                <span aria-hidden="true">&middot;</span>
-                <time dateTime={article.publishedDate}>{publishDate}</time>
-              </>
-            )}
-            {article.readingTime && article.readingTime !== 'TODO' && (
-              <>
-                <span aria-hidden="true">&middot;</span>
-                <span>{article.readingTime}</span>
-              </>
-            )}
-          </div>
+      <Header />
 
-          <h1 className="mt-4 text-3xl leading-tight tracking-tight md:text-4xl">
-            {article.title}
-          </h1>
+      <article className="grid-page border-t border-line py-10 md:py-14">
+        <div className="meta mb-6 flex flex-wrap gap-x-4 md:mb-0 md:block md:pt-1.5">
+          <time dateTime={article.publishedDate} className="block">
+            {formatDate(article.publishedDate, { month: 'long', day: 'numeric' })}
+          </time>
+          <p>{article.category}</p>
+          <p>{article.readingTime}</p>
+        </div>
 
-          <p className="mt-4 text-[15px] text-ink-faint">By Riku Lauttia</p>
-
-          {html ? (
-            <div
-              className="article-body mt-10"
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-          ) : (
-            <p className="mt-10 text-ink-muted">This article is coming soon.</p>
-          )}
-
+        <div className="min-w-0">
+          <h1 className="text-[28px] leading-tight md:text-[34px]">{article.title}</h1>
+          <p className="meta mt-4">By Riku Lauttia</p>
+          <div
+            className="article-body mt-8"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
           <p className="mt-14">
             <a href="/writing" className="link">
-              &larr; Writing
+              All writing
             </a>
           </p>
         </div>

@@ -28,7 +28,6 @@ Ordered list. Work and education share one timeline entry shape:
   "id": "string (kebab-case)",
   "name": "string (organisation)",
   "period": "string",
-  "periodNote": "string (optional, e.g. (expected))",
   "role": "string (optional)",
   "url": "string",
   "description": ["string (paragraph)"],

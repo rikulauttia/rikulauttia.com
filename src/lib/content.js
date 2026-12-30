@@ -21,3 +21,9 @@ export const getFeaturedArticles = () =>
   getArticles().filter((a) => a.featured);
 export const getArticleBySlug = (slug) =>
   writingData.articles.find((article) => article.slug === slug);
+
+// British dates; UTC so that the build machine's time zone never shifts the day
+export const formatDate = (date, options) =>
+  new Date(date)
+    .toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'UTC', ...options })
+    .replace(/\bSept\b/, 'Sep'); // en-GB's only four-letter short month

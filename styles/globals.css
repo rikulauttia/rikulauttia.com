@@ -12,7 +12,7 @@
 
   body {
     @apply bg-paper text-ink font-sans;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.65;
   }
 
@@ -21,6 +21,7 @@
   h3,
   h4 {
     @apply font-semibold tracking-tight text-ink;
+    text-wrap: balance;
   }
 
   a {
@@ -44,13 +45,28 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-6 md:px-8;
   }
 
-  /* Restrained underline-on-hover link used throughout */
+  /* Label column + content column. All text on the site sits on these two lines. */
+  .grid-page {
+    @apply md:grid md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-10;
+  }
+
+  /* Dates, roles and other secondary text */
+  .meta {
+    @apply text-[15px] text-ink-muted;
+  }
+
+  /* Links inside text */
   .link {
-    @apply underline decoration-line decoration-1 underline-offset-[3px] transition-colors duration-150;
+    @apply underline decoration-[#b3b3b3] decoration-1 underline-offset-4 transition-colors duration-150;
   }
 
   .link:hover {
     @apply decoration-ink;
+  }
+
+  /* Names, titles and navigation: plain until hovered */
+  .title-link:hover {
+    @apply underline decoration-1 underline-offset-4;
   }
 
   /* Self-hosted article body */
@@ -67,7 +83,7 @@
   }
 
   .article-body h2 {
-    @apply text-xl font-semibold tracking-tight md:text-2xl;
+    @apply text-[21px] font-semibold tracking-tight;
     margin-top: 2em;
   }
 
@@ -99,7 +115,7 @@
   }
 
   .article-body a {
-    @apply underline decoration-line decoration-1 underline-offset-[3px] transition-colors duration-150;
+    @apply underline decoration-[#b3b3b3] decoration-1 underline-offset-4 transition-colors duration-150;
   }
 
   .article-body a:hover {
@@ -124,7 +140,7 @@
   }
 
   .article-body figcaption {
-    @apply mt-2 text-center text-[14px] text-ink-faint;
+    @apply mt-2 text-center text-[14px] text-ink-muted;
   }
 
   .article-body hr {

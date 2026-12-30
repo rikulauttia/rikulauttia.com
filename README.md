@@ -16,12 +16,14 @@ No client-side animation libraries or icon packs — the site ships minimal Java
 
 ```
 pages/
-  index.js          # Single-page homepage: intro, experience and education, about, writing
+  index.js          # Single-page homepage: intro, about, experience, education, writing
   writing.js        # Writing archive
   writing/[slug].js # Minimal article page (links to the source article)
   about|work|projects|contact|now.js  # Redirect stubs to homepage anchors
 components/
-  layout/           # Header, Footer, Container, Section, Layout
+  layout/           # Layout, Header (writing pages), Section (the shared two-column grid)
+  Timeline.js       # Experience and education entries
+  ArticleList.js    # Used on the homepage and /writing
   SEO.js            # Metadata + JSON-LD helpers
   Redirect.js       # Client + meta-refresh redirect to an anchor
 src/content/        # Content as JSON (profile, roles/work, writing)
@@ -31,8 +33,8 @@ public/             # Static assets (favicons, logos, portrait, robots.txt)
 
 ## Routing & redirects
 
-The homepage is a single page with anchored sections: `#work`, `#about`,
-`#writing`. The legacy routes redirect to the homepage:
+The homepage is a single page with anchored sections: `#about`, `#work`,
+`#education`, `#writing`. The legacy routes redirect to the homepage:
 
 | Route        | Redirects to |
 | ------------ | ------------ |

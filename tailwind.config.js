@@ -22,14 +22,12 @@ module.exports = {
         ink: {
           DEFAULT: '#111111',
           muted: '#5c5c5c',
-          faint: '#6b6b6b',
         },
         line: '#e6e6e6',
         paper: '#fdfdfc',
       },
       maxWidth: {
-        content: '60rem',
-        prose: '40rem',
+        content: '56rem',
       },
     },
   },
