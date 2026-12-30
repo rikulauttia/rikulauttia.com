@@ -4,6 +4,7 @@ import writingData from '../content/writing.json';
 
 // Profile
 export const getProfile = () => profileData.personal;
+export const getUpdated = () => profileData.updated;
 export const getAbout = () => profileData.about;
 export const getEducation = () => profileData.education;
 export const getSocialLinks = () => profileData.social;

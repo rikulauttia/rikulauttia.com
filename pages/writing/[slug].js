@@ -11,7 +11,7 @@ export default function ArticlePage({ article, html }) {
 
   const publishDate =
     article.publishedDate && article.publishedDate !== 'TODO'
-      ? new Date(article.publishedDate).toLocaleDateString('en-US', {
+      ? new Date(article.publishedDate).toLocaleDateString('en-GB', {
           year: 'numeric',
           month: 'long',
           day: 'numeric',
@@ -21,15 +21,16 @@ export default function ArticlePage({ article, html }) {
   return (
     <Layout>
       <SEO
-        title={`${article.title} — Riku Lauttia`}
+        title={`${article.title} | Riku Lauttia`}
         description={article.excerpt || `${article.title} — writing by Riku Lauttia.`}
         canonical={`https://rikulauttia.com/writing/${article.slug}`}
         ogType="article"
-        ogImage={
-          article.image && article.image.startsWith('/')
-            ? `https://rikulauttia.com${article.image}`
-            : undefined
-        }
+        ogImage={{
+          url: `https://rikulauttia.com${article.image}`,
+          width: article.imageWidth,
+          height: article.imageHeight,
+          alt: article.title,
+        }}
         jsonLd={getArticleSchema(article)}
         breadcrumbs={getBreadcrumbs(`/writing/${article.slug}`, article.title)}
       />

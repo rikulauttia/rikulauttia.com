@@ -5,58 +5,44 @@ truth, consumed through `src/lib/content.js`.
 
 ```
 src/content/
-├── profile.json   # Name, intro, about text, focus areas, education, links
-├── roles.json     # Selected work list
+├── profile.json   # Name, metadata, about text, education, links
+├── roles.json     # Experience timeline
 ├── writing.json   # Articles
 └── SCHEMA.md      # This file
 ```
 
 ## profile.json
 
-```json
-{
-  "personal": {
-    "name": "string",
-    "email": "string",
-    "intro": "string (homepage tagline under the name)",
-    "description": "string (neutral meta description / Person schema)"
-  },
-  "about": ["string (about paragraph)"],
-  "focusAreas": ["string"],
-  "education": [
-    {
-      "field": "string",
-      "institution": "string",
-      "url": "string"
-    }
-  ],
-  "social": [{ "platform": "string", "url": "string" }]
-}
-```
+- `updated`: date the homepage content last changed (sitemap and structured data)
+- `personal`: `name`, `email`, `title` and `description` (homepage metadata)
+- `about`: array of paragraphs
+- `education`: timeline entries, see below
+- `social`: `platform` and `url`
 
-Education is stored without a degree label so an in-progress program is not
-presented as a completed degree.
+## roles.json: experience
 
-## roles.json — Selected work
-
-Ordered list; Teleste first as the primary engineering employment.
+Ordered list. Work and education share one timeline entry shape:
 
 ```json
 {
-  "roles": [
-    {
-      "id": "string (kebab-case)",
-      "name": "string (organization)",
-      "area": "string (concise work area)",
-      "description": "string (one short factual sentence)",
-      "url": "string (external link)"
-    }
-  ]
+  "id": "string (kebab-case)",
+  "name": "string (organisation)",
+  "period": "string",
+  "periodNote": "string (optional, e.g. (expected))",
+  "role": "string (optional)",
+  "url": "string",
+  "description": ["string (paragraph)"],
+  "thesis": { "title": "string", "url": "string" },
+  "link": { "label": "string", "url": "string" },
+  "logo": "string",
+  "logoWidth": "number (intrinsic)",
+  "logoHeight": "number (intrinsic)",
+  "logoInset": "boolean (optional, for logos supplied without padding)"
 }
 ```
 
-No personal job titles are stored here, and the list avoids calculated
-durations. Use a neutral work area instead of a title.
+The ids `teleste`, `turku` and `aalto` and the role `Co-Founder` are read by the
+structured data in `components/SEO.js`.
 
 ## writing.json
 
@@ -69,10 +55,13 @@ durations. Use a neutral work area instead of a title.
       "slug": "string (URL-friendly)",
       "url": "string (source article URL)",
       "platform": "string",
-      "publishedDate": "YYYY-MM-DD | TODO",
+      "publishedDate": "YYYY-MM-DD",
       "featured": "boolean (homepage shows up to 3)",
       "category": "string",
-      "tags": ["string"]
+      "tags": ["string"],
+      "image": "string (root-relative path)",
+      "imageWidth": "number",
+      "imageHeight": "number"
     }
   ]
 }
@@ -81,7 +70,5 @@ durations. Use a neutral work area instead of a title.
 ## Guidelines
 
 - Keep descriptions factual and concise; do not invent facts, dates, or titles.
-- Use `TODO` for unknown values; the article template hides missing dates and
-  never fabricates summaries.
 - Use kebab-case, unique IDs.
 - Mark up to three articles `featured: true` for the homepage.

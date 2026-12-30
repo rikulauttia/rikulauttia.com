@@ -8,8 +8,8 @@ export default function Writing() {
   return (
     <Layout>
       <SEO
-        title="Writing — Riku Lauttia"
-        description="Notes on AI, software, systems, and technology by Riku Lauttia."
+        title="Writing | Riku Lauttia"
+        description="Notes on AI, software, systems and technology by Riku Lauttia."
         canonical="https://rikulauttia.com/writing"
         breadcrumbs={getBreadcrumbs('/writing', 'Writing')}
       />
@@ -17,7 +17,7 @@ export default function Writing() {
       <section className="wrap pt-16 pb-8 md:pt-24 md:pb-10">
         <h1 className="text-4xl tracking-tight md:text-5xl">Writing</h1>
         <p className="mt-4 max-w-prose text-ink-muted">
-          Notes on AI, software, systems, and technology.
+          Notes on AI, software, systems and technology.
         </p>
       </section>
 
@@ -40,7 +40,7 @@ export default function Writing() {
                         <>
                           {' · '}
                           {new Date(article.publishedDate).toLocaleDateString(
-                            'en-US',
+                            'en-GB',
                             { year: 'numeric', month: 'short' }
                           )}
                         </>

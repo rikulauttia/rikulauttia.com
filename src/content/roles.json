@@ -7,10 +7,12 @@
     {
       "id": "teleste",
       "name": "Teleste",
-      "period": "2025–",
+      "period": "2025–present",
       "role": "Software Engineer",
-      "description": "I've driven AI product innovation from internal concept to implementation, and built and maintained production-grade C++ network services for broadband R&D products.",
-      "url": "https://www.teleste.com",
+      "url": "https://www.teleste.com/",
+      "description": [
+        "At Teleste, I develop production-grade C++ software for broadband R&D products and drive applied AI initiatives from problem discovery and solution design to prototyping, evaluation and implementation. I also advance internal AI adoption through technical workshops, knowledge sharing and practical engineering initiatives."
+      ],
       "logo": "/images/logos/teleste.webp",
       "logoWidth": 128,
       "logoHeight": 128
@@ -18,33 +20,49 @@
     {
       "id": "since-ai",
       "name": "Since AI",
-      "period": "2025–",
+      "period": "2025–present",
       "role": "Co-Founder",
-      "description": "I co-founded Since AI and lead its strategic partnerships and business development, building collaborations with global technology leaders and driving community engagement across the fast-moving AI ecosystem.",
       "url": "https://sinceai.ai/",
+      "description": [
+        "I co-founded Since AI, a global AI innovation ecosystem connecting technology companies, researchers, investors and builders to solve real-world challenges.",
+        "I personally led partnership acquisition, fundraising and commercial negotiations, securing approximately €200,000 in commercial agreements.",
+        "Together with a three-person core team, I helped scale our flagship hackathon from 260 builders in 2025 to over 1,000 on-site builders at Since AI Hackathon 2026, featuring 15 company challenges and over €50,000 in cash prizes.",
+        "As of December 2026, the ecosystem had grown to 4,500+ platform accounts across 130+ countries and territories, supported by a network of 100+ verified partner and supporter organisations, including Google for Developers, ElevenLabs, Valmet and Bayer."
+      ],
+      "link": {
+        "label": "2026 Hackathon recap",
+        "url": "https://sinceai.ai/hackathon#recap"
+      },
       "logo": "/images/logos/since-ai.webp",
-      "logoWidth": 128,
-      "logoHeight": 128
-    },
-    {
-      "id": "root",
-      "name": "Root",
-      "period": "2025–",
-      "role": "Co-Founder",
-      "description": "I co-founded Root, Europe's premier recruiting event, connecting top talent with leading global technology companies.",
-      "url": "https://rootexpo.fi/",
-      "logo": "/images/logos/root.webp",
       "logoWidth": 128,
       "logoHeight": 128
     },
     {
       "id": "attractor",
       "name": "Attractor",
-      "period": "2025–",
-      "role": "Founding member, Commercial Director",
-      "description": "I co-founded Attractor, a technology consultancy building production-grade software, applied AI, and security-first systems, where I lead commercial work — client discovery, scoping, proposals, and partnerships — alongside hands-on AI implementation and solution architecture.",
-      "url": "https://attractor.fi/",
-      "logo": "/images/logos/attractor.webp",
+      "period": "2025–present",
+      "role": "Co-Founder",
+      "url": "https://www.attractorhq.com/",
+      "description": [
+        "I co-founded Attractor, an independent technology company developing digital products, applied AI solutions and international platforms.",
+        "I work across product strategy, commercial development and hands-on technical implementation, helping build a portfolio of six digital platforms: Attractor Academy, attractcars, attractparts, attracthomes, attractboats and attractmachines."
+      ],
+      "logo": "/images/logos/attractor-symbol-black.svg",
+      "logoWidth": 1300,
+      "logoHeight": 1000,
+      "logoInset": true
+    },
+    {
+      "id": "root-expo",
+      "name": "Root Expo",
+      "period": "2025–2026",
+      "role": "Co-Founder",
+      "url": "https://www.rootexpo.fi/",
+      "description": [
+        "I co-founded Root Expo, one of Finland's largest IT career events, connecting technology talent with leading employers.",
+        "I drove B2B sales, sponsorship acquisition and commercial development, contributing to the growth of the 2026 edition to over 2,000 attendees and more than 30 participating companies and organisations, including Accenture, Reaktor, Solita, Visma and Knowit."
+      ],
+      "logo": "/images/logos/root.webp",
       "logoWidth": 128,
       "logoHeight": 128
     }

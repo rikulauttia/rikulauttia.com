@@ -1,116 +1,40 @@
 #!/usr/bin/env node
 
 /**
- * Sitemap Generator
- *
- * Dynamically generates sitemap.xml from:
- * - Static routes (pages/)
- * - Writing articles (src/content/writing.json)
- *
- * Runs at build time via prebuild script
+ * Sitemap generator. lastmod comes from the content itself, never from the
+ * build date, so a redeploy does not present old pages as new.
  */
 
-import { writeFileSync, mkdirSync, readFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const PROJECT_ROOT = join(__dirname, '..');
-const PUBLIC_DIR = join(PROJECT_ROOT, 'public');
-const SITEMAP_PATH = join(PUBLIC_DIR, 'sitemap.xml');
-const WRITING_JSON_PATH = join(PROJECT_ROOT, 'src/content/writing.json');
-
-// Site configuration
 const SITE_URL = 'https://rikulauttia.com';
-const TRAILING_SLASH = false; // Must match next.config.js
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (path) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
 
-// Get current date in YYYY-MM-DD format
-function getCurrentDate() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+const { updated } = readJson('src/content/profile.json');
+const { articles } = readJson('src/content/writing.json');
+const newestArticle = articles.map((a) => a.publishedDate).sort().at(-1);
 
-// Format URL with or without trailing slash
-function formatUrl(path) {
-  const url = `${SITE_URL}${path}`;
-  return TRAILING_SLASH && path !== '/' ? `${url}/` : url;
-}
-
-// Static pages (about/work/projects/contact/now are redirect-only and excluded)
-const staticPages = [
-  { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/writing', changefreq: 'weekly', priority: '0.8' },
+const urls = [
+  { path: '/', lastmod: updated },
+  { path: '/writing', lastmod: newestArticle },
+  ...articles.map((a) => ({ path: `/writing/${a.slug}`, lastmod: a.publishedDate })),
 ];
 
-// Read writing articles from JSON
-function getWritingUrls() {
-  try {
-    const writingData = JSON.parse(readFileSync(WRITING_JSON_PATH, 'utf8'));
-    // Generate URLs for individual article pages
-    return writingData.articles.map(article => ({
-      path: `/writing/${article.slug}`,
-      changefreq: 'monthly',
-      priority: '0.7',
-    }));
-  } catch (error) {
-    console.warn('⚠️  Could not read writing.json, skipping article URLs');
-    return [];
-  }
-}
-
-/**
- * Generate sitemap XML
- */
-function generateSitemap() {
-  console.log('🗺️  Generating sitemap.xml...\n');
-
-  try {
-    // Ensure public directory exists
-    mkdirSync(PUBLIC_DIR, { recursive: true });
-
-    const lastmod = getCurrentDate();
-    console.log(`   📅 Last modified: ${lastmod}`);
-    console.log(`   🔗 Trailing slash: ${TRAILING_SLASH}`);
-
-    // Combine all URLs
-    const writingUrls = getWritingUrls();
-    const allUrls = [...staticPages, ...writingUrls];
-
-    // Generate XML
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls
+${urls
   .map(
-    (url) => `  <url>
-    <loc>${formatUrl(url.path)}</loc>
+    ({ path, lastmod }) => `  <url>
+    <loc>${SITE_URL}${path}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${url.changefreq}</changefreq>
-    <priority>${url.priority}</priority>
   </url>`
   )
   .join('\n')}
 </urlset>
 `;
 
-    // Write sitemap
-    writeFileSync(SITEMAP_PATH, xml, 'utf8');
-
-    console.log(`   ✅ Sitemap generated: ${SITEMAP_PATH}`);
-    console.log(`   📊 Total URLs: ${allUrls.length}`);
-    console.log(`      - Static pages: ${staticPages.length}`);
-    console.log(`      - Writing pages: ${writingUrls.length}`);
-    console.log('\n✨ Sitemap generation complete!\n');
-  } catch (error) {
-    console.error('❌ Error generating sitemap:', error.message);
-    console.error(error);
-    process.exit(1);
-  }
-}
-
-// Run generator
-generateSitemap();
+writeFileSync(join(ROOT, 'public/sitemap.xml'), xml);
+console.log(`Generated sitemap.xml with ${urls.length} URLs`);

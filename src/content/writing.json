@@ -16,7 +16,9 @@
       "category": "AI Strategy",
       "tags": ["AI", "Sales", "Partnerships", "Business Development"],
       "readingTime": "4 min read",
-      "image": "/images/writing/selling-ai-without-the-hype-a-playbook/img-1.webp"
+      "image": "/images/writing/selling-ai-without-the-hype-a-playbook/img-1.webp",
+      "imageWidth": 1280,
+      "imageHeight": 716
     },
     {
       "id": "social-contract-ai",
@@ -30,7 +32,9 @@
       "category": "AI Ethics",
       "tags": ["AI", "Ethics", "Society", "Policy"],
       "readingTime": "8 min read",
-      "image": "/images/writing/a-social-contract-for-ai/img-1.webp"
+      "image": "/images/writing/a-social-contract-for-ai/img-1.webp",
+      "imageWidth": 1280,
+      "imageHeight": 716
     },
     {
       "id": "ai-at-the-edge",
@@ -44,7 +48,9 @@
       "category": "AI Technology",
       "tags": ["AI", "Edge Computing", "Hardware", "Embedded Systems"],
       "readingTime": "3 min read",
-      "image": "/images/writing/ai-at-the-edge-why-hardware-and-embedded/img-1.webp"
+      "image": "/images/writing/ai-at-the-edge-why-hardware-and-embedded/img-1.webp",
+      "imageWidth": 1280,
+      "imageHeight": 716
     },
     {
       "id": "sf-to-europe-agentic-ai",
@@ -58,7 +64,9 @@
       "category": "AI Development",
       "tags": ["AI", "Agentic AI", "Europe", "Scaling"],
       "readingTime": "3 min read",
-      "image": "/images/writing/from-san-francisco-to-europe-the/img-1.webp"
+      "image": "/images/writing/from-san-francisco-to-europe-the/img-1.webp",
+      "imageWidth": 1280,
+      "imageHeight": 724
     },
     {
       "id": "europe-must-stay-hungry",
@@ -72,7 +80,9 @@
       "category": "AI Strategy",
       "tags": ["AI", "Europe", "Innovation", "Strategy"],
       "readingTime": "2 min read",
-      "image": "/images/writing/europe-must-stay-hungry/img-1.webp"
+      "image": "/images/writing/europe-must-stay-hungry/img-1.webp",
+      "imageWidth": 1280,
+      "imageHeight": 724
     }
   ]
 }

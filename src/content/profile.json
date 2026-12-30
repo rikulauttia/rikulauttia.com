@@ -5,31 +5,38 @@
   "personal": {
     "name": "Riku Lauttia",
     "email": "riku@lauttia.com",
-    "intro": "Building intelligent systems at the intersection of AI, software, product development, and business.",
-    "description": "Riku Lauttia works at the intersection of AI engineering, software engineering, commercial strategy, and product development."
+    "title": "Riku Lauttia | Engineering, Product and Commercial Strategy",
+    "description": "Riku Lauttia works across engineering, product development and commercial strategy. Software Engineer at Teleste and co-founder of Since AI and Attractor."
   },
   "about": [
-    "Riku Lauttia is focused on building intelligent systems that shape the future of technology and business. He works at the intersection of AI engineering, commercial strategy, and product development.",
-    "With a background in business, software engineering, and applied AI, Riku combines deep technical expertise with strong commercial acumen."
+    "Riku Lauttia works at the intersection of engineering, product development and commercial strategy, with experience building technology, developing international partnerships and turning ideas into real-world outcomes."
   ],
   "education": [
     {
+      "id": "aalto",
+      "name": "Aalto University",
       "period": "2026–2028",
-      "degree": "MSc",
-      "field": "Machine Learning, Data Science and Artificial Intelligence",
-      "institution": "Aalto University",
-      "url": "https://www.aalto.fi/fi/koulutustarjonta/machine-learning-data-science-and-artificial-intelligence-master-of-science-technology",
+      "periodNote": "(expected)",
+      "url": "https://www.aalto.fi/en",
+      "description": [
+        "Currently pursuing a Master of Science (MSc) in Machine Learning, Data Science and Artificial Intelligence at Aalto University."
+      ],
       "logo": "/images/logos/aalto.webp",
       "logoWidth": 128,
       "logoHeight": 128
     },
     {
+      "id": "turku",
+      "name": "University of Turku",
       "period": "2023–2026",
-      "degree": "BSc",
-      "field": "Information and Communication Technology",
-      "institution": "University of Turku",
       "url": "https://www.utu.fi/en",
-      "thesis": "The Role of Artificial Intelligence in Analyzing Large Datasets and Its Utilization in Commercial Decision-Making",
+      "description": [
+        "Bachelor of Science (BSc) in Information and Communication Technology at the University of Turku."
+      ],
+      "thesis": {
+        "title": "The Role of Artificial Intelligence in Analyzing Large Datasets and Its Utilization in Commercial Decision-Making",
+        "url": "https://www.utupub.fi/handle/10024/180131"
+      },
       "logo": "/images/logos/turku.webp",
       "logoWidth": 128,
       "logoHeight": 128
@@ -52,5 +59,6 @@
       "platform": "Email",
       "url": "mailto:riku@lauttia.com"
     }
-  ]
+  ],
+  "updated": "2026-12-30"
 }

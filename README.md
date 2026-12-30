@@ -1,8 +1,7 @@
 # rikulauttia.com
 
 The personal website of Riku Lauttia — an ultra-minimal, single-page site covering
-work at the intersection of AI engineering, software engineering, product
-development, and technology and commercial strategy.
+engineering, product development and commercial strategy.
 
 ## Stack
 
@@ -17,7 +16,7 @@ No client-side animation libraries or icon packs — the site ships minimal Java
 
 ```
 pages/
-  index.js          # Single-page homepage: intro, work, writing, about, contact
+  index.js          # Single-page homepage: intro, experience and education, about, writing
   writing.js        # Writing archive
   writing/[slug].js # Minimal article page (links to the source article)
   about|work|projects|contact|now.js  # Redirect stubs to homepage anchors
@@ -27,20 +26,20 @@ components/
   Redirect.js       # Client + meta-refresh redirect to an anchor
 src/content/        # Content as JSON (profile, roles/work, writing)
 scripts/            # OG image + sitemap generators (run on prebuild)
-public/             # Static assets (favicons, og images, portrait, llms.txt)
+public/             # Static assets (favicons, logos, portrait, robots.txt)
 ```
 
 ## Routing & redirects
 
-The homepage is a single page with anchored sections: `#work`, `#writing`,
-`#about`, `#contact`. The legacy routes redirect to the homepage:
+The homepage is a single page with anchored sections: `#work`, `#about`,
+`#writing`. The legacy routes redirect to the homepage:
 
 | Route        | Redirects to |
 | ------------ | ------------ |
 | `/about`     | `/#about`    |
 | `/work`      | `/#work`     |
 | `/projects`  | `/#work`     |
-| `/contact`   | `/#contact`  |
+| `/contact`   | `/`          |
 | `/now`       | `/#about`    |
 
 Because the site is a static export on GitHub Pages, redirects use a `meta refresh`
@@ -56,7 +55,7 @@ npm run dev      # http://localhost:3000
 ## Build & deploy
 
 ```bash
-npm run build    # prebuild generates og-image.* and sitemap.xml, then exports to out/
+npm run build    # prebuild generates the social preview and sitemap.xml, then exports to out/
 npm run deploy   # publishes out/ to the gh-pages branch
 ```
 
@@ -66,6 +65,6 @@ See `DEPLOYMENT.md` for details.
 
 Content lives in `src/content/`:
 
-- `profile.json` — name, intro, about text, focus areas, education, links
-- `roles.json` — the “Selected work” list
+- `profile.json` — name, metadata, about text, education, links, `updated` date (bump it when homepage content changes)
+- `roles.json` — the experience timeline
 - `writing.json` — articles shown on the homepage and `/writing`

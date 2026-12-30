@@ -2,44 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rikulauttia.com/</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://rikulauttia.com/writing</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2025-12-28</lastmod>
   </url>
   <url>
     <loc>https://rikulauttia.com/writing/selling-ai-without-the-hype-a-playbook</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-12-28</lastmod>
   </url>
   <url>
     <loc>https://rikulauttia.com/writing/a-social-contract-for-ai</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-10-25</lastmod>
   </url>
   <url>
     <loc>https://rikulauttia.com/writing/ai-at-the-edge-why-hardware-and-embedded</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-09-08</lastmod>
   </url>
   <url>
     <loc>https://rikulauttia.com/writing/from-san-francisco-to-europe-the</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-08-24</lastmod>
   </url>
   <url>
     <loc>https://rikulauttia.com/writing/europe-must-stay-hungry</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-08-16</lastmod>
   </url>
 </urlset>

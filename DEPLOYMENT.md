@@ -41,9 +41,9 @@ predeploy (auto)
   ↓
 prebuild (auto)
   ↓
-gen:og → Generate OpenGraph images (og-image.jpg, og-image.png)
+gen:og → Generate OpenGraph images (riku-lauttia-monogram.png, og-image.jpg)
   ↓
-gen:sitemap → Generate sitemap.xml from routes + writing.json
+gen:sitemap → Generate sitemap.xml from profile.json + writing.json
   ↓
 build → Next.js production build
   ↓
@@ -168,9 +168,6 @@ open https://rikulauttia.com/sitemap.xml
 
 # 6. Check robots.txt
 open https://rikulauttia.com/robots.txt
-
-# 7. Check LLM-friendly assets
-open https://rikulauttia.com/llms.txt
 ```
 
 ## 🔐 Security Notes

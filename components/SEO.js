@@ -1,13 +1,13 @@
 import Head from 'next/head';
 
-const DEFAULT_DESCRIPTION =
-  'Riku Lauttia works at the intersection of AI engineering, software engineering, commercial strategy, and product development.';
+const SITE = 'https://rikulauttia.com';
+const MONOGRAM = `${SITE}/riku-lauttia-monogram.png`;
 
 const SEO = ({
-  title = 'Riku Lauttia',
-  description = DEFAULT_DESCRIPTION,
+  title,
+  description,
   canonical = 'https://rikulauttia.com/',
-  ogImage = 'https://rikulauttia.com/og-image.jpg',
+  ogImage = { url: MONOGRAM, width: 1200, height: 630, alt: 'RL, the monogram of Riku Lauttia' },
   ogType = 'website',
   twitterCard = 'summary_large_image',
   jsonLd = null,
@@ -17,7 +17,6 @@ const SEO = ({
     <Head>
       {/* Primary Meta Tags */}
       <title>{title}</title>
-      <meta name="title" content={title} />
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
 
@@ -26,25 +25,25 @@ const SEO = ({
       <meta property="og:url" content={canonical} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={title} />
+      <meta property="og:image" content={ogImage.url} />
+      <meta property="og:image:width" content={ogImage.width} />
+      <meta property="og:image:height" content={ogImage.height} />
+      <meta property="og:image:alt" content={ogImage.alt} />
       <meta property="og:site_name" content="Riku Lauttia" />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content="en_GB" />
 
       {/* Twitter */}
       <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:url" content={canonical} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image" content={ogImage.url} />
+      <meta name="twitter:image:alt" content={ogImage.alt} />
       <meta name="twitter:creator" content="@rikulauttia" />
       <meta name="twitter:site" content="@rikulauttia" />
 
       {/* Additional Meta Tags */}
       <meta name="author" content="Riku Lauttia" />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
 
       {/* JSON-LD Structured Data */}
       {jsonLd && (
@@ -76,69 +75,107 @@ const SEO = ({
   );
 };
 
-export const getPersonSchema = (profile) => ({
-  '@context': 'https://schema.org',
+// One identity, referenced by @id from every page
+const PERSON_ID = `${SITE}/#person`;
+
+const personRef = {
   '@type': 'Person',
-  'name': profile.name,
-  'url': 'https://rikulauttia.com/',
-  'image': 'https://rikulauttia.com/og-image.jpg',
-  'email': profile.email,
-  'alumniOf': {
-    '@type': 'Organization',
-    'name': 'Aalto University',
-    'url': 'https://www.aalto.fi',
-  },
-  'knowsAbout': [
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Software Engineering',
-    'Product Development',
-    'Data Systems',
-    'Cloud Infrastructure',
-  ],
-  'sameAs': [
-    'https://www.linkedin.com/in/rikulauttia',
-    'https://github.com/rikulauttia',
-    'https://x.com/rikulauttia',
-  ],
-  'description': profile.description,
-});
+  '@id': PERSON_ID,
+  'name': 'Riku Lauttia',
+  'url': `${SITE}/`,
+};
 
-export const getArticleSchema = (article, author = 'Riku Lauttia') => {
-  const schema = {
+export const getHomeSchema = ({ profile, about, work, education, updated }) => {
+  const byId = (list, id) => list.find((item) => item.id === id);
+  const teleste = byId(work, 'teleste');
+  const turku = byId(education, 'turku');
+  const aalto = byId(education, 'aalto');
+
+  return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    'headline': article.title,
-    'url': `https://rikulauttia.com/writing/${article.slug}`,
-    'mainEntityOfPage': {
-      '@type': 'WebPage',
-      '@id': `https://rikulauttia.com/writing/${article.slug}`,
-    },
-    'author': {
-      '@type': 'Person',
-      'name': author,
-      'url': 'https://rikulauttia.com/',
-    },
-    'publisher': {
-      '@type': 'Person',
-      'name': author,
-      'url': 'https://rikulauttia.com/',
-    },
-    'description': article.excerpt || article.title,
-    'articleSection': article.category,
-    'keywords': article.tags?.join(', '),
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${SITE}/#profilepage`,
+        'url': `${SITE}/`,
+        'name': profile.title,
+        'description': profile.description,
+        'inLanguage': 'en',
+        'dateModified': updated,
+        'isPartOf': { '@id': `${SITE}/#website` },
+        'primaryImageOfPage': {
+          '@type': 'ImageObject',
+          'url': MONOGRAM,
+          'width': 1200,
+          'height': 630,
+        },
+        'mainEntity': {
+          ...personRef,
+          'image': `${SITE}/images/riku-lauttia.webp`,
+          'description': about[0],
+          'email': profile.email,
+          'jobTitle': teleste.role,
+          'worksFor': {
+            '@type': 'Organization',
+            'name': teleste.name,
+            'url': teleste.url,
+          },
+          'alumniOf': {
+            '@type': 'CollegeOrUniversity',
+            'name': turku.name,
+            'url': turku.url,
+          },
+          // Degree in progress: an affiliation, not alumniOf
+          'affiliation': {
+            '@type': 'CollegeOrUniversity',
+            'name': aalto.name,
+            'url': aalto.url,
+          },
+          'sameAs': [
+            'https://www.linkedin.com/in/rikulauttia',
+            'https://github.com/rikulauttia',
+            'https://x.com/rikulauttia',
+          ],
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        'url': `${SITE}/`,
+        'name': 'Riku Lauttia',
+        'inLanguage': 'en',
+        'publisher': { '@id': PERSON_ID },
+      },
+      ...work
+        .filter((item) => item.role === 'Co-Founder')
+        .map((item) => ({
+          '@type': 'Organization',
+          'name': item.name,
+          'url': item.url,
+          'founder': { '@id': PERSON_ID },
+        })),
+    ],
   };
+};
 
-  if (article.publishedDate && article.publishedDate !== 'TODO') {
-    schema.datePublished = article.publishedDate;
-    schema.dateModified = article.publishedDate;
-  }
+export const getArticleSchema = (article) => {
+  const url = `${SITE}/writing/${article.slug}`;
 
-  if (article.image && article.image.startsWith('/')) {
-    schema.image = `https://rikulauttia.com${article.image}`;
-  }
-
-  return schema;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'headline': article.title,
+    'description': article.excerpt,
+    'url': url,
+    'mainEntityOfPage': url,
+    'inLanguage': 'en',
+    'datePublished': article.publishedDate,
+    'image': `${SITE}${article.image}`,
+    'articleSection': article.category,
+    'keywords': article.tags.join(', '),
+    'author': personRef,
+    'publisher': personRef,
+  };
 };
 
 export const getBreadcrumbs = (path, label) => {

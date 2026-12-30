@@ -12,7 +12,6 @@ const Redirect = ({ to }) => {
     <>
       <Head>
         <title>Riku Lauttia</title>
-        <meta name="robots" content="noindex, follow" />
         <meta httpEquiv="refresh" content={`0; url=${to}`} />
         <link rel="canonical" href={`${SITE}/`} />
       </Head>

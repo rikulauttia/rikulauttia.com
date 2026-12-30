@@ -1,88 +1,22 @@
 #!/usr/bin/env node
 
 /**
- * OpenGraph Image Generator
- *
- * Generates og-image.jpg and og-image.png from SVG template
- * Ensures consistent, version-controlled social media preview images
+ * Social preview generator: renders assets/og-template.svg (the RL monogram)
+ * to a 1200x630 PNG. og-image.jpg carries the same artwork so that previews
+ * already cached against the old URL update too.
  */
 
 import sharp from 'sharp';
-import { readFileSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const template = join(ROOT, 'assets/og-template.svg');
+const output = (name) => join(ROOT, 'public', name);
 
-const PROJECT_ROOT = join(__dirname, '..');
-const ASSETS_DIR = join(PROJECT_ROOT, 'assets');
-const PUBLIC_DIR = join(PROJECT_ROOT, 'public');
+const image = sharp(template, { density: 144 }).resize(1200, 630);
 
-const SVG_TEMPLATE = join(ASSETS_DIR, 'og-template.svg');
-const OUTPUT_JPG = join(PUBLIC_DIR, 'og-image.jpg');
-const OUTPUT_PNG = join(PUBLIC_DIR, 'og-image.png');
+await image.clone().png({ compressionLevel: 9 }).toFile(output('riku-lauttia-monogram.png'));
+await image.clone().jpeg({ quality: 92, mozjpeg: true }).toFile(output('og-image.jpg'));
 
-const OG_WIDTH = 1200;
-const OG_HEIGHT = 630;
-
-/**
- * Generate OpenGraph images from SVG template
- */
-async function generateOGImages() {
-  console.log('🎨 Generating OpenGraph images...\n');
-
-  try {
-    // Ensure public directory exists
-    mkdirSync(PUBLIC_DIR, { recursive: true });
-
-    // Read SVG template
-    console.log('📖 Reading SVG template:', SVG_TEMPLATE);
-    const svgBuffer = readFileSync(SVG_TEMPLATE);
-
-    // Create sharp instance from SVG
-    const image = sharp(svgBuffer, {
-      density: 150, // Higher density for better quality
-    })
-      .resize(OG_WIDTH, OG_HEIGHT, {
-        fit: 'contain',
-        background: { r: 0, g: 0, b: 0, alpha: 1 }
-      });
-
-    // Generate JPG (primary, smaller file size)
-    console.log('🖼️  Generating JPG...');
-    await image
-      .jpeg({
-        quality: 90,
-        progressive: true,
-        mozjpeg: true, // Better compression
-      })
-      .toFile(OUTPUT_JPG);
-
-    const jpgStats = await sharp(OUTPUT_JPG).metadata();
-    console.log(`   ✅ og-image.jpg: ${jpgStats.width}x${jpgStats.height}`);
-
-    // Generate PNG (fallback, lossless)
-    console.log('🖼️  Generating PNG...');
-    await image
-      .png({
-        compressionLevel: 9,
-        palette: true, // Use palette for smaller file size
-      })
-      .toFile(OUTPUT_PNG);
-
-    const pngStats = await sharp(OUTPUT_PNG).metadata();
-    console.log(`   ✅ og-image.png: ${pngStats.width}x${pngStats.height}`);
-
-    console.log('\n✨ OpenGraph images generated successfully!');
-    console.log(`   📁 Output: ${PUBLIC_DIR}/og-image.{jpg,png}\n`);
-
-  } catch (error) {
-    console.error('❌ Error generating OpenGraph images:', error.message);
-    console.error(error);
-    process.exit(1);
-  }
-}
-
-// Run generator
-generateOGImages();
+console.log('Generated riku-lauttia-monogram.png and og-image.jpg');

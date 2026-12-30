@@ -22,7 +22,7 @@ module.exports = {
         ink: {
           DEFAULT: '#111111',
           muted: '#5c5c5c',
-          faint: '#8a8a8a',
+          faint: '#6b6b6b',
         },
         line: '#e6e6e6',
         paper: '#fdfdfc',

@@ -1,41 +1,7 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- RL monogram, centred so that square crops (Google, chat apps) keep it whole.
+       Outlined paths, so the result never depends on installed fonts.
+       Letterforms: Jost Regular (SIL Open Font License 1.1). -->
   <rect width="1200" height="630" fill="#fdfdfc"/>
-
-  <!-- Content -->
-  <g transform="translate(96, 300)">
-    <text
-      x="0"
-      y="0"
-      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-      font-size="92"
-      font-weight="600"
-      fill="#111111"
-      letter-spacing="-2">
-      Riku Lauttia
-    </text>
-
-    <text
-      x="0"
-      y="70"
-      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-      font-size="34"
-      font-weight="400"
-      fill="#5c5c5c"
-      letter-spacing="-0.5">
-      AI, software, product, and technology.
-    </text>
-  </g>
-
-  <!-- Footer -->
-  <text
-    x="96"
-    y="552"
-    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-    font-size="26"
-    font-weight="400"
-    fill="#8a8a8a">
-    rikulauttia.com
-  </text>
-  <line x1="96" y1="78" x2="1104" y2="78" stroke="#e6e6e6" stroke-width="2"/>
+  <path fill="#111111" transform="translate(396.43 440.00) scale(0.35714)" d="M270-700L80-700L80 0L165 0L165-280L250-280L445 0L550 0L341-288Q368-294 392-306L392-306Q445-331 476.5-378.5Q508-426 508-490L508-490Q508-555 476.5-602Q445-649 391.5-674.5Q338-700 270-700L270-700ZM270-355L165-355L165-625L270-625Q315-625 349.5-609Q384-593 403.5-563Q423-533 423-490Q423-447 403.5-417Q384-387 349.5-371Q315-355 270-355L270-355ZM785-700L700-700L700 0L1060 0L1060-80L785-80L785-700Z"/>
 </svg>
