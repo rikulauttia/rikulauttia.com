@@ -85,6 +85,10 @@ const personRef = {
   'url': `${SITE}/`,
 };
 
+// Google rejects bare dates here: it wants a full datetime with a time zone.
+// 09:00 UTC is the same calendar date from the US west coast to New Zealand.
+const toDateTime = (date) => `${date}T09:00:00+00:00`;
+
 export const getHomeSchema = ({ profile, about, work, education, updated }) => {
   const byId = (list, id) => list.find((item) => item.id === id);
   const teleste = byId(work, 'teleste');
@@ -101,7 +105,7 @@ export const getHomeSchema = ({ profile, about, work, education, updated }) => {
         'name': profile.title,
         'description': profile.description,
         'inLanguage': 'en',
-        'dateModified': updated,
+        'dateModified': toDateTime(updated),
         'isPartOf': { '@id': `${SITE}/#website` },
         'primaryImageOfPage': {
           '@type': 'ImageObject',
@@ -169,7 +173,7 @@ export const getArticleSchema = (article) => {
     'url': url,
     'mainEntityOfPage': url,
     'inLanguage': 'en',
-    'datePublished': article.publishedDate,
+    'datePublished': toDateTime(article.publishedDate),
     'image': `${SITE}${article.image}`,
     'articleSection': article.category,
     'keywords': article.tags.join(', '),
