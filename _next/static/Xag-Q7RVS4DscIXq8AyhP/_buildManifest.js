@@ -1,6 +1,6 @@
 self.__BUILD_MANIFEST = {
   "/": [
-    "static/chunks/ea113350a1dec8d2.js"
+    "static/chunks/9e879b59e593246f.js"
   ],
   "/_error": [
     "static/chunks/23a67fc24eaba78d.js"
@@ -21,10 +21,10 @@ self.__BUILD_MANIFEST = {
     "static/chunks/795186095af8045f.js"
   ],
   "/writing": [
-    "static/chunks/9fcb1490a21ba964.js"
+    "static/chunks/1492da29aa99cf15.js"
   ],
   "/writing/[slug]": [
-    "static/chunks/5bd9074a38c897ca.js"
+    "static/chunks/8b9ec20499ce4a8f.js"
   ],
   "__rewrites": {
     "afterFiles": [],
